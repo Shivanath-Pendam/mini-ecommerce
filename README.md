@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ElectroMart - Mini Ecommerce
 
-## Getting Started
+A production-quality mini product showcase website built using Next.js (App Router) with TypeScript and Tailwind CSS.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Storefront & Product Catalog**: Browse 200 dynamically generated mock products across categories (Laptops, Phones, Headphones, Smartwatches).
+- **Shopping Cart**: Client-side cart state management using React Context API persisted via `localStorage` (supports page refreshes).
+- **Search & Filtering**: Live search by product name and filtered categorization.
+- **Dynamic Routing**: SEO-friendly detail pages (`/products/[id]`).
+- **Authentication Mock**: Client-side mock login handling using localStorage.
+- **Responsive Design**: Designed Mobile-first leveraging Tailwind CSS.
+- **SEO Best Practices**: Proper implementations of Next.js Metadata, semantic headings, and performance optimizations.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 💻 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Framework: **Next.js 16 (App Router)**
+- Styling: **Tailwind CSS v4**
+- Language: **TypeScript (Strict Mode)**
+- Data: **Local JSON (Programmatically Generated)**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Setup & Local Development
 
-## Learn More
+1. Ensure you have Node.js installed.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Generate the exact mock JSON dataset (200 records + external placeholder images):
+   ```bash
+   node scripts/generate-data.js
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open your browser and navigate to `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## 🤖 AI-Assisted Development Approach
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This application was developed systematically using an autonomous Agentic AI approach involving Planning and Execution modes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Planning Mode**: A solid design requirement plan was set first. We identified the directory refactoring needs, components decoupling, and state management rules utilizing Context API specifically for caching data effectively against the localized API constraints.
+2. **Data Generation**: Rather than hardcoding 200 items in JSON, we employed a small Node.js script generation tool which produces mock data simulating a larger standard project.
+3. **Execution Pipeline**: Components were integrated iteratively from the atomic scale (`Button`, `ProductCard`) leading into layouts (`Navbar`, `Footer`) and then routed directly matching the Next.js standard conventions (using `page.tsx` within folders).
+4. **Validating Types**: Strong interface typings like `Product` & `CartItem` were enforced across server components fetching data via standard `fs.readFile` and client contexts maintaining state sync logic natively avoiding typical 'any' pitfalls.
